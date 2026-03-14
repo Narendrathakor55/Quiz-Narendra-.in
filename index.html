@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Narendra Education Quiz</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(120deg,#4facfe,#00f2fe);
+margin:0;
+}
+
+header{
+background:#2196F3;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+}
+
+.quiz-box{
+max-width:500px;
+background:white;
+margin:auto;
+padding:20px;
+margin-top:30px;
+border-radius:10px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.option{
+background:#eee;
+padding:10px;
+margin:10px 0;
+cursor:pointer;
+border-radius:5px;
+}
+
+.option:hover{
+background:#ddd;
+}
+
+.correct{
+background:#4CAF50;
+color:white;
+}
+
+.wrong{
+background:#f44336;
+color:white;
+}
+
+button{
+padding:10px;
+width:100%;
+margin-top:10px;
+background:#2196F3;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1976D2;
+}
+
+.leaderboard{
+max-width:500px;
+margin:auto;
+margin-top:20px;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+@media(max-width:600px){
+
+.quiz-box{
+width:95%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h2>Narendra Quiz</h2>
+
+<div>
+Coins: <span id="coins">0</span>
+</div>
+
+</header>
+
+<div class="quiz-box">
+
+<h3 id="question"></h3>
+
+<div id="options"></div>
+
+<button onclick="nextQuestion()">Next Question</button>
+
+</div>
+
+<div class="leaderboard">
+
+<h3>Leaderboard</h3>
+
+<ul id="leaders"></ul>
+
+</div>
+
+<script>
+
+const quiz=[
+
+{
+question:"Electric field unit?",
+options:["Newton","Volt","N/C","Joule"],
+answer:2
+},
+
+{
+question:"Speed of light?",
+options:["3×10^8","3×10^6","3×10^5","3×10^7"],
+answer:0
+},
+
+{
+question:"2 + 5 = ?",
+options:["6","7","8","9"],
+answer:1
+},
+
+{
+question:"HTML used for?",
+options:["Website","Game","Music","Video"],
+answer:0
+}
+
+];
+
+let index=0;
+let coins=0;
+let score=0;
+
+let leaderboard=[];
+
+function loadQuestion(){
+
+let q=quiz[index];
+
+document.getElementById("question").innerText=q.question;
+
+let html="";
+
+q.options.forEach((opt,i)=>{
+
+html+=`<div class="option" onclick="checkAnswer(${i},this)">
+${opt}
+</div>`;
+
+});
+
+document.getElementById("options").innerHTML=html;
+
+}
+
+function checkAnswer(i,el){
+
+let q=quiz[index];
+
+if(i===q.answer){
+
+el.classList.add("correct");
+
+coins+=10;
+
+score++;
+
+}else{
+
+el.classList.add("wrong");
+
+}
+
+document.getElementById("coins").innerText=coins;
+
+document.querySelectorAll(".option").forEach(o=>{
+
+o.style.pointerEvents="none";
+
+});
+
+}
+
+function nextQuestion(){
+
+index++;
+
+if(index<quiz.length){
+
+loadQuestion();
+
+}else{
+
+let name=prompt("Enter your name");
+
+leaderboard.push({name:name,score:score});
+
+updateLeaderboard();
+
+alert("Quiz Finished Score: "+score);
+
+index=0;
+score=0;
+coins=0;
+
+loadQuestion();
+
+}
+
+}
+
+function updateLeaderboard(){
+
+leaderboard.sort((a,b)=>b.score-a.score);
+
+let html="";
+
+leaderboard.slice(0,5).forEach(p=>{
+
+html+=`<li>${p.name} - ${p.score}</li>`;
+
+});
+
+document.getElementById("leaders").innerHTML=html;
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
